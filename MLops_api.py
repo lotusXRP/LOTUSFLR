@@ -1,27 +1,3 @@
-To expose the MLOpsSystem functionality via a REST API, we'll use FastAPI, a high-performance framework that makes it easy to build and document APIs.
-
-
----
-
-1. Install FastAPI and Uvicorn
-
-Before running the API, ensure you have FastAPI and Uvicorn installed:
-
-pip install fastapi uvicorn
-
-
----
-
-2. Create the API with FastAPI
-
-This will allow users to:
-✅ Send data for predictions
-✅ Retrieve model metrics
-✅ Trigger model retraining
-✅ Fetch A/B testing results
-
-Implementation (mlops_api.py)
-
 from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import Dict, Any
