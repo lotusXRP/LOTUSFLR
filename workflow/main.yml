@@ -1,0 +1,25 @@
+name: Security Audit Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+      - name: Install dependencies
+        run: |
+          pip install .[enterprise]
+      - name: Run Security Audit
+        run: |
+          bss audit --contract ./contracts/ --output report.json
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: audit-report
+          path: report.json
