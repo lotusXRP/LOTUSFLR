@@ -1,0 +1,16 @@
+name: Security Audit
+
+on: [push, pull_request]
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Install Slither
+        run: pip install slither-analyzer
+
+      - name: Run Slither Analysis
+        run: slither .
