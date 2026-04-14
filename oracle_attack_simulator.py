@@ -6,7 +6,7 @@ TARGET_ORACLE = "ORACLE_CONTRACT_ADDRESS"
 
 web3 = Web3(Web3.HTTPProvider(RPC_URL))
 
-def submit_fake_data():
+def submit_fake_data() -> None:
     for key in PRIVATE_KEYS:
         account = web3.eth.account.from_key(key)
         tx = {
