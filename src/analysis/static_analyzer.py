@@ -7,11 +7,11 @@ from slither import Slither
 from mythril.analysis.security import Firefly
 
 class StaticAnalyzer:
-    def __init__(self, config: Dict):
+    def __init__(self, config: Dict) -> None:
         self.config = config
         self._init_tools()
         
-    def _init_tools(self):
+    def _init_tools(self) -> None:
         """Initialize analysis tools with enterprise config"""
         self.slither = Slither(self.config['contract_path'])
         self.mythril = MythrilAnalyzer(

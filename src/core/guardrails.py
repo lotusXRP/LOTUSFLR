@@ -7,7 +7,7 @@ class EnterpriseGuardrails:
         'interaction': ['call', 'estimateGas']
     }
     
-    def __init__(self, config: Dict):
+    def __init__(self, config: Dict) -> None:
         self.config = config
         self.audit_log = AuditLogger()
         

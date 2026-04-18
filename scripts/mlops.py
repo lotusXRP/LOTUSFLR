@@ -25,36 +25,36 @@ class ABTestResultInput(BaseModel):
 
 ### **API Endpoints**
 @app.post("/predict")
-def get_prediction(input_data: PredictionInput):
+def get_prediction(input_data: PredictionInput) -> None:
     """Get model predictions."""
     prediction = mlops.model.predict(input_data.data)  # Assuming model has a predict method
     return {"prediction": prediction}
 
 @app.get("/metrics")
-def get_metrics():
+def get_metrics() -> None:
     """Retrieve latest model metrics."""
     return {"metrics": mlops.metrics_collector.get_latest_metrics()}
 
 @app.post("/train")
-def trigger_retraining():
+def trigger_retraining() -> None:
     """Trigger model retraining."""
     mlops.run_retraining_cycle()
     return {"message": "Retraining initiated."}
 
 @app.get("/ab-test/{experiment_id}")
-def get_ab_test_results(experiment_id: str):
+def get_ab_test_results(experiment_id: str) -> None:
     """Retrieve results for a given A/B test experiment."""
     experiment = mlops.ab_tester.experiments.get(experiment_id, {})
     return {"experiment": experiment}
 
 @app.post("/ab-test/record")
-def record_ab_test_result(result: ABTestResultInput):
+def record_ab_test_result(result: ABTestResultInput) -> None:
     """Record A/B test result for a user."""
     mlops.record_ab_test_result(result.experiment_id, result.user_id, result.outcome)
     return {"message": "A/B test result recorded."}
 
 @app.get("/")
-def home():
+def home() -> None:
     """API Root"""
     return {"message": "Welcome to the MLOps API!"}
 

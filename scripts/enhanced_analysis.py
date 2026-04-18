@@ -16,7 +16,7 @@ class DeFiProtocol(Enum):
 class EnhancedAnalysis(AdvancedAnalysis):
     """Expanded DeFi analysis with protocol-specific checks"""
     
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.defi_patterns = self._load_defi_specifications()
         self.oracle_abis = self._load_oracle_interfaces()
@@ -87,7 +87,7 @@ class EnhancedAnalysis(AdvancedAnalysis):
 class SecurityToolIntegration:
     """Integration with external security tools"""
     
-    def __init__(self, config: SecurityConfig):
+    def __init__(self, config: SecurityConfig) -> None:
         self.config = config
         self.tenderly_api = f"https://api.tenderly.co/api/v1/account/{config.api_keys['tenderly_user']}/project/{config.api_keys['tenderly_project']}"
         self.headers = {"X-Access-Key": config.api_keys['tenderly_key']}
@@ -129,7 +129,7 @@ class SecurityToolIntegration:
 class ExploitGeneration:
     """Controlled exploit generation for validation purposes"""
     
-    def __init__(self, w3: Web3):
+    def __init__(self, w3: Web3) -> None:
         self.w3 = w3
         self.logger = logging.getLogger('exploit_gen')
     
